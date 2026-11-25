@@ -219,6 +219,8 @@ class GameModel:
         hit_asteroids = set()
         for bullet_index, bullet in enumerate(self.bullets):
             for asteroid_index, asteroid in enumerate(self.asteroids):
+                if asteroid_index in hit_asteroids:
+                    continue
                 distance = self.distance(
                     bullet.x, bullet.y, asteroid.x, asteroid.y
                 )

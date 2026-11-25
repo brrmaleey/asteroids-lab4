@@ -34,7 +34,7 @@ class Renderer:
         ]
         self.drifting_rocks = [
             [random.randrange(WIDTH), random.randrange(HEIGHT),
-             random.randrange(10, 25), random.random() * 0.7 + 0.35]
+             random.randrange(10, 25)]
             for _ in range(13)
         ]
         self.last_background_time = time.monotonic()
@@ -73,7 +73,7 @@ class Renderer:
         dt = min(0.05, now - self.last_background_time)
         self.last_background_time = now
         for rock in self.drifting_rocks:
-            rock[0] -= 24 * rock[3] * dt
+            rock[0] -= 24 * dt
             if rock[0] < -rock[2] * 2:
                 rock[0] = WIDTH + rock[2]
                 rock[1] = random.randrange(HEIGHT)
@@ -87,7 +87,7 @@ class Renderer:
 
     def draw_background_rock(self, rock):
         """Нарисовать полупрозрачный астероид дальнего плана."""
-        x, y, radius, _speed = rock
+        x, y, radius = rock
         self.canvas.create_oval(
             x - radius, y - radius, x + radius, y + radius,
             fill="#102234", outline="#294154", width=1, stipple="gray50"
